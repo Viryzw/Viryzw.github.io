@@ -41,13 +41,41 @@
       {
         "name": "Pi and IndoorUAV",
         "url": "_blogs/2026-02-05-Pi-and-IndoorUAV.md"
+      },
+      {
+        "name": "Fast ThinkAct",
+        "url": "_blogs/2026-03-02-Fast-ThinkAct.md"
       }
     ],
 
     "Slides": [
       {
+        "name": "StyleGAN",
+        "url": "_slides/StyleGAN-2025-10-28.pdf"
+      },
+      {
         "name": "PI",
         "url": "_slides/PI-2026-02-05.pdf"
+      },
+      {
+        "name": "Compression",
+        "url": "_slides/Compression-2026-05-06.pdf"
+      },
+      {
+        "name": "GazeVLA",
+        "url": "_slides/GazeVLA-2026-05-07.pdf"
+      },
+      {
+        "name": "BagelVLA",
+        "url": "_slides/BagelVLA-2026-05-31.pdf"
+      },
+      {
+        "name": "Humanoid",
+        "url": "_slides/Humanoid-2026-07-01.pdf"
+      },
+      {
+        "name": "PhysisForcing",
+        "url": "_slides/PhysisForcing-2026-08-09.pdf"
       }
     ]
   },
