@@ -75,10 +75,10 @@ h2[id], #top { scroll-margin-top: 72px; }
 .news-item { display: grid; grid-template-columns: 140px minmax(0, 1fr); column-gap: 24px; align-items: start; }
 .news-item + .news-item { margin-top: 8px; }
 .news-date { white-space: nowrap; font-weight: 700; color: #666; }
-.news-text { min-width: 0; overflow-wrap: anywhere; }
+.news-text { min-width: 0; margin-right: 2%; color: #666; overflow-wrap: anywhere; transform-origin: left center; transition: color .22s ease, transform .22s ease; }
 .news-text p { margin: 0; }
-.news-text a { color: inherit; transition: color .14s ease; }
-.news-text a:hover, .news-text a:focus-visible { color: #111; }
+.news-text a { color: inherit; }
+.news-text:hover, .news-text:has(a:focus-visible) { color: #111; transform: scale(1.015); }
 .experience-list .news-item { grid-template-columns: 190px minmax(0, 1fr); }
 .fixed-block { position: fixed; inset: 0 0 auto; height: 52px; background: #fffffff6; padding: 0 5%; box-shadow: 0 2px 5px #0000001a; z-index: 1000; display: flex; align-items: center; gap: 24px; }
 .fixed-name { font-size: 21px; font-weight: 700; white-space: nowrap; }
@@ -135,4 +135,8 @@ h2[id], #top { scroll-margin-top: 72px; }
   .papers-section > h2, .papers-section > p, .pub-year > h3 { margin-left: 14px; }
   .homepage-footer { padding: 0 14px 24px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .news-text { transition: none; }
+  .news-text:hover, .news-text:has(a:focus-visible) { transform: none; }
+}
