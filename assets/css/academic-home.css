@@ -40,6 +40,10 @@ h2[id], #top { scroll-margin-top: 72px; }
 .icon-scholar::before { content: '\f19d'; }
 .profile-photo img { width: 100%; height: auto; display: block; }
 .text-section { padding: 20px; }
+.resource-toggle { position: relative; display: inline-block; margin-left: -22px; padding: 0 0 0 22px; border: 0; background: none; color: inherit; font: inherit; text-align: left; }
+.resource-arrow { position: absolute; left: 3px; top: 50%; width: 8px; height: 8px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-70%) rotate(45deg); opacity: 0; pointer-events: none; }
+.resource-toggle[aria-expanded='true'] .resource-arrow { transform: translateY(-25%) rotate(225deg); }
+.resource-toggle:hover .resource-arrow, .resource-toggle:focus-visible .resource-arrow { opacity: 1; }
 .resource-links { margin: 12px 0 0; padding-left: 5%; }
 .resource-links li { margin: 4px 0; }
 #news-scroll { max-height: 215px; overflow-y: auto; padding-right: 12px; scrollbar-width: thin; scrollbar-color: #c8c8c8 transparent; }

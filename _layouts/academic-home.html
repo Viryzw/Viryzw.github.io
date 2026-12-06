@@ -48,12 +48,16 @@
       <h2 id="research">Research</h2>
       {% for paragraph in home.research.text %}{{ paragraph | markdownify }}{% endfor %}
       {% if home.research.Blogs.size > 0 %}
-      <h3 id="blogs">Blogs</h3>
-      {% include home-resource-links.html items=home.research.Blogs %}
+      <h3 id="blogs"><button type="button" class="resource-toggle" data-disclosure="blogs-content" aria-controls="blogs-content" aria-expanded="false"><span class="resource-arrow" aria-hidden="true"></span>Blogs</button></h3>
+      <div id="blogs-content" hidden>
+        {% include home-resource-links.html items=home.research.Blogs %}
+      </div>
       {% endif %}
       {% if home.research.Slides.size > 0 %}
-      <h3 id="slides">Slides</h3>
-      {% include home-resource-links.html items=home.research.Slides %}
+      <h3 id="slides"><button type="button" class="resource-toggle" data-disclosure="slides-content" aria-controls="slides-content" aria-expanded="false"><span class="resource-arrow" aria-hidden="true"></span>Slides</button></h3>
+      <div id="slides-content" hidden>
+        {% include home-resource-links.html items=home.research.Slides %}
+      </div>
       {% endif %}
     </section>
 
