@@ -41,7 +41,8 @@
         "name": "Unmanned systems",
         "repos": [
           { "name": "Zhihang2025", "url": "https://github.com/the-very-pulse-of-that-machine/SH10" },
-          { "name": "Zhihai2025", "url": "https://github.com/learswjning/SH14" }
+          { "name": "Zhihai2025", "url": "https://github.com/learswjning/SH14" },
+          { "name": "Zhihang2024" }
         ]
       },
       {

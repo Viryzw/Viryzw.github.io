@@ -63,6 +63,12 @@
         if (!wantsPlayback) video.pause();
       }).catch(() => {});
     }
+    function revealFrame() {
+      if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) preview.classList.add('has-project-frame');
+    }
+    video.addEventListener('loadeddata', revealFrame);
+    video.addEventListener('seeked', revealFrame);
+    revealFrame();
     video.addEventListener('playing', () => {
       preview.classList.add('has-project-frame');
       if (!wantsPlayback) video.pause();

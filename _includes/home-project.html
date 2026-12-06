@@ -8,9 +8,8 @@
 {% assign media_version = site.time | date: '%s' %}
 <article class="project-card">
   <div class="project-preview{% if video_file %} has-project-video{% endif %}{% if poster_file %} has-project-poster{% endif %}">
-    <div class="project-preview-fallback" aria-hidden="true"><span>{{ include.topic | escape }}</span><strong>{{ project.name | escape }}</strong></div>
     {% if video_file %}
-    <video class="project-demo" data-project-video loop muted playsinline preload="metadata" tabindex="0" aria-label="{{ project.name | escape }} video preview"{% if poster_file %} poster="{{ poster_path | relative_url }}?v={{ media_version }}"{% endif %}>
+    <video class="project-demo" data-project-video loop muted playsinline preload="{% if poster_file %}metadata{% else %}auto{% endif %}" tabindex="0" aria-label="{{ project.name | escape }} video preview"{% if poster_file %} poster="{{ poster_path | relative_url }}?v={{ media_version }}"{% endif %}>
       <source src="{{ video_path | relative_url }}?v={{ media_version }}" type="video/mp4">
     </video>
     <span class="project-video-badge" aria-hidden="true">video</span>
@@ -18,9 +17,9 @@
     <img src="{{ poster_path | relative_url }}?v={{ media_version }}" alt="{{ project.name | escape }} preview" loading="lazy">
     {% endif %}
   </div>
-  <h4 class="project-title"><a href="{{ project.url | escape }}" target="_blank" rel="noopener noreferrer">{{ project.name | escape }}</a></h4>
+  <h4 class="project-title">{% if project.url and project.url != '' %}<a href="{{ project.url | escape }}" target="_blank" rel="noopener noreferrer">{{ project.name | escape }}</a>{% else %}{{ project.name | escape }}{% endif %}</h4>
   <p class="project-topic">{{ include.topic | escape }}</p>
   {% if project.authors %}<p class="project-authors">{{ project.authors | markdownify | remove: '<p>' | remove: '</p>' }}</p>{% endif %}
   {% if project.description %}<div class="project-description">{{ project.description | markdownify }}</div>{% endif %}
-  <div class="project-links"><a href="{{ project.url | escape }}" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span></a></div>
+  {% if project.url and project.url != '' %}<div class="project-links"><a href="{{ project.url | escape }}" target="_blank" rel="noopener noreferrer">Code</a></div>{% endif %}
 </article>

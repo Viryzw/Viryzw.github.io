@@ -10,7 +10,7 @@
 - 原站完整备份：`backups/2026-12-06-before-homepage-redesign/original-site.tar.gz`，附 SHA-256 清单；备份目录已从 Jekyll 发布中排除。恢复时先解压到独立目录，核对后再复制需要的文件。
 - 继续使用原来的 `bundle exec jekyll serve` 本地预览及 GitHub Pages 发布流程。
 
-Selected projects 在 `research` 下的 `Selected projects` 数组中按主题分组，使用主题 `name` 和仓库数组 `repos`；每个仓库使用 `name`、`url`。例如（地址仅为占位示例，请填写真实仓库链接）：
+Selected projects 在 `research` 下的 `Selected projects` 数组中按主题分组，使用主题 `name` 和仓库数组 `repos`；每个项目需要 `name`，`url` 可选，省略时不显示 Code。例如（地址仅为占位示例，请填写真实仓库链接）：
 
 ```json
 "Selected projects": [
@@ -40,9 +40,10 @@ Selected projects 与 Blogs、Slides 同级，项目卡片直接展示；Blogs�
 | --- | --- | --- |
 | Zhihang2025 | `assets/projects/zhihang2025/video.mp4` | 同目录 `poster.jpg` |
 | Zhihai2025 | `assets/projects/zhihai2025/video.mp4` | 同目录 `poster.jpg` |
+| Zhihang2024 | `assets/projects/zhihang2024/video.mp4` | 同目录 `poster.jpg` |
 | NPUcore-BLOSSOM | `assets/projects/npucore-blossom/video.mp4` | 同目录 `poster.jpg` |
 
-文件名区分大小写。添加后重新构建/发布，页面自动显示视频；推荐使用压缩后的 H.264 MP4。鼠标移入播放，移开暂停并保留最后一帧，再次移入续播。手机点击切换播放/暂停，键盘聚焦及空格/回车也可操作。视频滚出视野或切到其他标签页时暂停。缺少视频时显示封面，缺少封面时显示文字封面。
+文件名区分大小写。添加后重新构建/发布，页面自动显示视频；推荐使用压缩后的 H.264 MP4。演示区统一为 Zhihang2025 的 16:10 比例，视频等比完整显示，不裁切或拉伸。已有视频的 `poster.jpg` 为首帧；没有静态封面时，浏览器会自动加载首帧，默认不播放。鼠标移入播放，移开暂停并保留最后一帧，再次移入续播。手机点击切换播放/暂停，键盘聚焦及空格/回车也可操作。视频滚出视野或切到其他标签页时暂停。缺少视频时显示封面，视频与封面都缺少时演示区留空。
 
 添加 Blogs 和 Slides 条目（数组顺序就是页面顺序，空数组隐藏对应栏目）：
 
