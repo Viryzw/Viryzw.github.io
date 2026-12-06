@@ -10,6 +10,28 @@
 - 原站完整备份：`backups/2026-12-06-before-homepage-redesign/original-site.tar.gz`，附 SHA-256 清单；备份目录已从 Jekyll 发布中排除。恢复时先解压到独立目录，核对后再复制需要的文件。
 - 继续使用原来的 `bundle exec jekyll serve` 本地预览及 GitHub Pages 发布流程。
 
+Projects 在 `research.Projects` 中按主题分组，使用主题 `name` 和仓库数组 `repos`；每个仓库使用 `name`、`url`。例如（地址仅为占位示例，请填写真实仓库链接）：
+
+```json
+"Projects": [
+  {
+    "name": "Unmanned systems",
+    "repos": [
+      { "name": "Repo 1", "url": "https://example.com/unmanned-1" },
+      { "name": "Repo 2", "url": "https://example.com/unmanned-2" }
+    ]
+  },
+  {
+    "name": "OSkernel",
+    "repos": [
+      { "name": "OS repo", "url": "https://example.com/os-kernel" }
+    ]
+  }
+]
+```
+
+Projects 与 Blogs、Slides 同级，并使用相同的默认收起交互。没有仓库的主题会隐藏；所有主题都为空时隐藏整个 Projects 栏目。
+
 添加 Blogs 和 Slides 条目（数组顺序就是页面顺序，空数组隐藏对应栏目）：
 
 ```json

@@ -47,6 +47,24 @@
     <section class="text-section" aria-labelledby="research">
       <h2 id="research">Research</h2>
       {% for paragraph in home.research.text %}{{ paragraph | markdownify }}{% endfor %}
+      {% assign project_count = 0 %}
+      {% for group in home.research.Projects %}
+        {% assign repo_count = group.repos | size %}
+        {% assign project_count = project_count | plus: repo_count %}
+      {% endfor %}
+      {% if project_count > 0 %}
+      <h3 id="projects"><button type="button" class="resource-toggle" data-disclosure="projects-content" aria-controls="projects-content" aria-expanded="false"><span class="resource-arrow" aria-hidden="true"></span>Projects</button></h3>
+      <div id="projects-content" hidden>
+        {% for group in home.research.Projects %}
+          {% if group.repos.size > 0 %}
+          <div class="project-group">
+            <h4>{{ group.name | escape }}</h4>
+            {% include home-resource-links.html items=group.repos %}
+          </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+      {% endif %}
       {% if home.research.Blogs.size > 0 %}
       <h3 id="blogs"><button type="button" class="resource-toggle" data-disclosure="blogs-content" aria-controls="blogs-content" aria-expanded="false"><span class="resource-arrow" aria-hidden="true"></span>Blogs</button></h3>
       <div id="blogs-content" hidden>
