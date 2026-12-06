@@ -5,9 +5,40 @@
 - 编辑个人资料、Research、News 和主页栏目：`_data/homepage.json`。
 - 主页模板：`_layouts/academic-home.html`；样式：`assets/css/academic-home.css`；交互：`assets/js/academic-home.js`。
 - `preprints`、`publications`、`services`、`teaching` 为空时隐藏对应栏目和导航；之后填入资料即可显示。旧模板中的示例论文不会自动进入新主页。
-- 博客、Slides、CV 等入口暂未接入新主页，原文件和导航配置都在原位置，等待后续调整。
+- Research 下的 Blogs 和 Slides 由 `research.Blogs`、`research.Slides` 数组配置，各条目使用 `name` 和 `url`；CV 等原页面和导航配置继续保留。
 - 原站完整备份：`backups/2026-12-06-before-homepage-redesign/original-site.tar.gz`，附 SHA-256 清单；备份目录已从 Jekyll 发布中排除。恢复时先解压到独立目录，核对后再复制需要的文件。
 - 继续使用原来的 `bundle exec jekyll serve` 本地预览及 GitHub Pages 发布流程。
+
+添加 Blogs 和 Slides 条目（数组顺序就是页面顺序，空数组隐藏对应栏目）：
+
+```json
+"Blogs": [
+  {
+    "name": "Pi and IndoorUAV",
+    "url": "_posts/2026-02-05-Pi-and-IndoorUAV.md"
+  }
+],
+"Slides": [
+  {
+    "name": "PI",
+    "url": "/files/slides/PI-2026-02-05.pdf"
+  }
+]
+```
+
+博客 `url` 可以填写 `_posts/...md`、`/_posts/...md` 或包含 `_posts/` 的本机完整路径，模板会查找文章并使用其实际网页地址；建议使用项目相对路径。也可以直接填写站内网页地址或外部 HTTPS 地址。Slides 支持 `/files/slides/...pdf` 和本站 `files` 目录内的本机完整路径。
+
+新博客须在文件开头添加 Jekyll front matter，例如：
+
+```yaml
+---
+title: "文章标题"
+date: 2026-02-05
+permalink: /blog/your-post/
+---
+```
+
+没有 front matter、文件不存在或未发布的博客不会生成网页，此时主页只显示条目名称。文章图片应使用 `/images/...` 这样的网页路径。新增条目或文章后，需重新构建/发布才会在网页中显示。
 
 论文数据示例（仅供编辑时参考，不会显示在页面上）：
 

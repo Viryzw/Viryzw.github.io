@@ -1,10 +1,16 @@
+---
+title: "Pi and IndoorUAV"
+date: 2026-02-05
+permalink: /blog/pi-and-indooruav/
+---
+
 ### 2026-02-05 Report
 
 ---
 
 #### 〇、Denoising Diffusion Probabilistic Models, NeurIPS 2020
 
-![1](..\images\img-report1\1.png)
+![1](/images/img-report1/1.png)
 
 因为 $$\pi_{0}$$ 的核心是 Flow matching，而 Flow matching 被视为 Diffusion 的一种变体，故首先阅读了这篇发表于 NeurIPS 2020 的经典工作 DDPM。
 
@@ -26,7 +32,7 @@ $$
 
 #### 一、$$\pi_{0}$$: A Vision-Language-Action Flow Model for General Robot Control
 
-![2](..\images\img-report1\2.png)
+![2](/images/img-report1/2.png)
 
 ##### （1）Motivation
 
@@ -180,7 +186,7 @@ def sample_actions(
 
 ##### （3）Evaluation
 
-![3](..\images\img-report1\3.png)
+![3](/images/img-report1/3.png)
 
 - $$\pi_{0}$$：VLM + 700k steps，即完整的，充分训练的模型
 - $$\pi_{0}$$ (parity)：VLM + 160k steps，保持与 baseline 相同训练步数
@@ -193,7 +199,7 @@ def sample_actions(
 - 采用互联网数据集预训练后的 VLM 是有必要的
 - 充分训练的 $$\pi_{0}$$ 效果很好
 
-![4](..\images\img-report1\4.png)
+![4](/images/img-report1/4.png)
 
 - flat：task description
 - Human：intermediate step commands from an expert human user
@@ -205,7 +211,7 @@ def sample_actions(
 - task description 属于携带高级语义的指令，指导机器人的动作效果不如人类或 VLM 提供的指令有效
 - 关于 Human 和 HL，我认为为了提高机器人的自主性，理应是采用 HL 的，但现在 HL 的效果并不好，相关改进在 $$\pi_{0.5}$$ 中实现
 
-![5](..\images\img-report1\5.png)
+![5](/images/img-report1/5.png)
 
 - fine-tuned：pre-training + fine-tuning
 - scratch：only fine-tuning
@@ -216,7 +222,7 @@ def sample_actions(
 - 在任何情况下，fine-tuned 的效果基本上是最好的，因为大规模的预训练数据让机器人学会如何从错误中恢复，小规模的微调是让机器人高效、正确地执行特定任务
 - 在未知环境中，只经过预训练的模型表现得分几乎为 0，这表明了其在未知环境下的泛化能力极差，这点也成为了 $$\pi_{0.5}$$ 的 motivation。
 
-![6](..\images\img-report1\6.png)
+![6](/images/img-report1/6.png)
 
 可得出以下结论：
 
@@ -237,7 +243,7 @@ def sample_actions(
 
 ##### （2）Data collecting
 
-![7](..\images\img-report1\7.png)
+![7](/images/img-report1/7.png)
 
 - 首先，从 MP3D、Gibson、HM3D、Replica 这四个 3D 室内环境数据集中采出 1075 个高质量场景，并在 Habitat simulator 中渲染
 
@@ -270,14 +276,14 @@ def sample_actions(
 
 ##### （3）Model architecture
 
-![8](..\images\img-report1\8.png)
+![8](/images/img-report1/8.png)
 
 - 对于 VLN 任务来说，其指令过长，在执行过程中很容易产生累积误差，所以需要解构成 VLA 任务；为了保证 VLN 任务本身的连续性，在执行 Task i 时，需要将 Task i-1 的最后一帧作为起始帧输入 
 - 对于 VLA 任务来说，其完美适配 $$\pi_{0}$$ 的模型结构，故采用在 IndoorUAV 上微调的 $$\pi_{0}$$
 
 ##### （4）Evaluation
 
-![9](..\images\img-report1\9.png)
+![9](/images/img-report1/9.png)
 
 - baseline：
   - VLN Model：$$a_t=\mathrm{Model}_{\mathrm{VLN}}(\mathcal{O}_{1:t},\mathcal{I})$$，根据 $$t$$ 时刻的指令和 $$t$$ 时刻之前的所有观测结果推理 $$t$$ 时刻的实时动作
@@ -300,7 +306,7 @@ def sample_actions(
 
 ##### （1）Motivation
 
-![10](..\images\img-report1\10.png)
+![10](/images/img-report1/10.png)
 
 在 $$\pi_{0}$$ 的论文中，我们可以看到仅经过预训练的模型在新环境中泛化能力很差，而 $$\pi_{0.5}$$ 旨在提高这一泛化能力，它认为需通过以下三个途径实现：
 
@@ -315,7 +321,7 @@ def sample_actions(
 
 ##### （2）Model architecture
 
-![11](..\images\img-report1\11.png)
+![11](/images/img-report1/11.png)
 
 在 pre-training 阶段，输入各种模态的信息，输出离散的 action token
 $$

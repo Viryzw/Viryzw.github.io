@@ -47,13 +47,13 @@
     <section class="text-section" aria-labelledby="research">
       <h2 id="research">Research</h2>
       {% for paragraph in home.research.text %}{{ paragraph | markdownify }}{% endfor %}
-      {% if home.research.projects.size > 0 %}
-      <h3>Selected projects</h3>
-      <div class="selected-projects">
-        {% for group in home.research.projects %}
-        <p><strong>{{ group.label }}:</strong> &nbsp; {% for project in group.items %}<a href="{{ project.url | escape }}" target="_blank" rel="noopener noreferrer">{{ project.title }}</a>{% unless forloop.last %}, &nbsp; {% endunless %}{% endfor %}</p>
-        {% endfor %}
-      </div>
+      {% if home.research.Blogs.size > 0 %}
+      <h3 id="blogs">Blogs</h3>
+      {% include home-resource-links.html items=home.research.Blogs %}
+      {% endif %}
+      {% if home.research.Slides.size > 0 %}
+      <h3 id="slides">Slides</h3>
+      {% include home-resource-links.html items=home.research.Slides %}
       {% endif %}
     </section>
 

@@ -40,8 +40,8 @@ h2[id], #top { scroll-margin-top: 72px; }
 .icon-scholar::before { content: '\f19d'; }
 .profile-photo img { width: 100%; height: auto; display: block; }
 .text-section { padding: 20px; }
-.selected-projects { margin-left: 5%; }
-.selected-projects p { margin-top: 12px; }
+.resource-links { margin: 12px 0 0; padding-left: 5%; }
+.resource-links li { margin: 4px 0; }
 #news-scroll { max-height: 215px; overflow-y: auto; padding-right: 12px; scrollbar-width: thin; scrollbar-color: #c8c8c8 transparent; }
 #news-scroll::-webkit-scrollbar { width: 6px; }
 #news-scroll::-webkit-scrollbar-thumb { background: #c8c8c8; border-radius: 3px; }

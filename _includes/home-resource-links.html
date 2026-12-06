@@ -1,0 +1,25 @@
+<ul class="resource-links">
+  {% for item in include.items %}
+    {% assign resource_url = item.url %}
+    {% unless resource_url contains '://' %}
+    {% if resource_url contains '_posts/' %}
+      {% assign post_path = resource_url | split: '_posts/' | last | prepend: '_posts/' %}
+      {% assign post = site.posts | where: 'path', post_path | first %}
+      {% assign resource_url = post.url %}
+    {% elsif resource_url contains '/Users/' and resource_url contains '/files/' %}
+      {% assign resource_url = resource_url | split: '/files/' | last | prepend: '/files/' %}
+    {% endif %}
+    {% endunless %}
+    <li>
+      {% if resource_url and resource_url != '' %}
+        {% if resource_url contains '://' %}
+        <a href="{{ resource_url | escape }}" target="_blank" rel="noopener noreferrer">{{ item.name | escape }}</a>
+        {% else %}
+        <a href="{{ resource_url | relative_url | escape }}">{{ item.name | escape }}</a>
+        {% endif %}
+      {% else %}
+        {{ item.name | escape }}
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>
