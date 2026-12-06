@@ -3,6 +3,7 @@
 主页按 [Xiaoxuan Ma 的主页](https://shirleymaxx.github.io/) 的版式重建。主页和博客使用独立模板；Slides、CV、Projects 等已有页面继续使用保留的默认主题。
 
 - 编辑个人资料、Research、News 和主页栏目：`_data/homepage.json`。
+- 首页 CV 入口填写 `profile.cv`，格式为 `[CV](PDF链接)`；默认 `[CV](/assets/cv.pdf)`，将 PDF 放到 `assets/cv.pdf` 即可。
 - 主页模板：`_layouts/academic-home.html`；样式：`assets/css/academic-home.css`；交互：`assets/js/academic-home.js`。
 - `preprints`、`publications`、`services`、`teaching` 为空时隐藏对应栏目和导航；之后填入资料即可显示。旧模板中的示例论文不会自动进入新主页。
 - Research 下的 Blogs 和 Slides 由 `research.Blogs`、`research.Slides` 数组配置，各条目使用 `name` 和 `url`；CV 等原页面和导航配置继续保留。
@@ -30,7 +31,7 @@ Selected projects 在 `research` 下的 `Selected projects` 数组中按主题�
 ]
 ```
 
-Selected projects 与 Blogs、Slides 同级，项目卡片直接展示；Blogs、Slides 默认收起。所有主题都为空时隐藏整个 Selected projects 栏目。
+Selected projects 与 Blogs、Slides 同级，使用相同的折叠箭头，Selected projects 默认展开，Blogs、Slides 默认收起。收起项目时暂停视频。所有主题都为空时隐藏整个 Selected projects 栏目。
 
 展开后项目以三列卡片显示，平板两列、手机单列；分类显示在各卡片的标题下方。可选 `description`、`authors` 字段用于补充项目说明和参与者。
 

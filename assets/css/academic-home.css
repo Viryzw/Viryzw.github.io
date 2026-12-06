@@ -38,6 +38,7 @@ h2[id], #top { scroll-margin-top: 72px; }
 .icon-twitter::before { content: '\f099'; }
 .icon-scholar { font-family: 'Home Solid'; font-weight: 900; }
 .icon-scholar::before { content: '\f19d'; }
+.cv-link::before { content: '\f1c1'; display: inline-block; margin-right: 8px; color: #666; font-family: 'Home Solid'; font-weight: 900; line-height: 1; }
 .profile-photo img { width: 100%; height: auto; display: block; }
 .text-section { padding: 20px; }
 .resource-toggle { position: relative; display: inline-block; margin-left: -22px; padding: 0 0 0 22px; border: 0; background: none; color: inherit; font: inherit; text-align: left; }

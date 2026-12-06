@@ -40,6 +40,7 @@
           {% for link in home.profile.links %}
           <a href="{{ link.url | escape }}"{% unless link.url contains 'mailto:' %} target="_blank" rel="noopener noreferrer"{% endunless %}><span class="social-icon icon-{{ link.icon }}" aria-hidden="true"></span>{{ link.label }}</a>
           {% endfor %}
+          {% if home.profile.cv %}{{ home.profile.cv | markdownify | remove: '<p>' | remove: '</p>' | replace_first: '<a ', '<a class="cv-link" aria-label="CV" ' }}{% endif %}
         </div>
       </div>
       <div class="profile-photo"><img src="{{ home.profile.photo | relative_url }}" alt="{{ home.profile.photo_alt | escape }}" fetchpriority="high"></div>
@@ -54,7 +55,7 @@
         {% assign project_count = project_count | plus: repo_count %}
       {% endfor %}
       {% if project_count > 0 %}
-      <h3 id="projects">Selected projects</h3>
+      <h3 id="projects"><button type="button" class="resource-toggle" data-disclosure="projects-content" aria-controls="projects-content" aria-expanded="true"><span class="resource-arrow" aria-hidden="true"></span>Selected projects</button></h3>
       <div id="projects-content" class="project-grid">
         {% for group in home.research['Selected projects'] %}
           {% for project in group.repos %}
