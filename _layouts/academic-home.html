@@ -99,11 +99,14 @@
     </section>
     {% endif %}
 
-    <footer class="homepage-footer">Design inspired by <a href="https://shirleymaxx.github.io/" target="_blank" rel="noopener noreferrer">Xiaoxuan Ma</a> and <a href="https://jonbarron.info/" target="_blank" rel="noopener noreferrer">Jon Barron</a>. Last update: {{ home.updated }}.</footer>
+    <footer class="homepage-footer">
+      <span id="busuanzi_container_site_uv" style="display: none;">Visitors: <span id="busuanzi_value_site_uv"></span> <span aria-hidden="true">&middot;</span> </span>Last update: {{ home.updated }}.
+    </footer>
   </main>
   <dialog class="media-lightbox" aria-label="Enlarged preview">
     <button type="button" class="lightbox-close" aria-label="Close preview">&times;</button>
     <div class="lightbox-content"></div>
   </dialog>
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 </body>
 </html>
