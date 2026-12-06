@@ -16,7 +16,7 @@
         "icon": "email"
       },
       {
-        "label": "Github",
+        "label": "GitHub",
         "url": "https://github.com/Viryzw",
         "icon": "github"
       },
@@ -38,7 +38,20 @@
     ],
     "projects": [
       {
-        "label": "Systems",
+        "label": "Unmanned Systems",
+        "items": [
+          {
+            "title": "Zhihang2025",
+            "url": "https://github.com/the-very-pulse-of-that-machine/SH10"
+          },
+          {
+            "title": "Zhihai2025",
+            "url": "https://github.com/learswjning/SH14"
+          }
+        ]
+      },
+      {
+        "label": "Operating Systems",
         "items": [
           {
             "title": "NPUcore-BLOSSOM",
