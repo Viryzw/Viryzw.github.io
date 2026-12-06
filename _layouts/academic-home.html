@@ -48,14 +48,14 @@
       <h2 id="research">Research</h2>
       {% for paragraph in home.research.text %}{{ paragraph | markdownify }}{% endfor %}
       {% assign project_count = 0 %}
-      {% for group in home.research.Projects %}
+      {% for group in home.research['Selected projects'] %}
         {% assign repo_count = group.repos | size %}
         {% assign project_count = project_count | plus: repo_count %}
       {% endfor %}
       {% if project_count > 0 %}
-      <h3 id="projects"><button type="button" class="resource-toggle" data-disclosure="projects-content" aria-controls="projects-content" aria-expanded="false"><span class="resource-arrow" aria-hidden="true"></span>Projects</button></h3>
+      <h3 id="projects"><button type="button" class="resource-toggle" data-disclosure="projects-content" aria-controls="projects-content" aria-expanded="false"><span class="resource-arrow" aria-hidden="true"></span>Selected projects</button></h3>
       <div id="projects-content" hidden>
-        {% for group in home.research.Projects %}
+        {% for group in home.research['Selected projects'] %}
           {% if group.repos.size > 0 %}
           <div class="project-group">
             <h4>{{ group.name | escape }}</h4>
