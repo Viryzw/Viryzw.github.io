@@ -15,6 +15,9 @@ assets/projects/zhihang2024/poster.jpg
 assets/projects/npucore-blossom/video.mp4
 assets/projects/npucore-blossom/poster.jpg
 
+Photo-only project (no video or Code link):
+assets/projects/human-to-robot-handovers/poster.jpg
+
 Use lowercase filenames exactly as shown. A short H.264 MP4 is recommended.
 poster.jpg is optional. Existing videos have a first-frame poster; without a
 poster, the browser loads the video's first frame automatically. No autoplay.

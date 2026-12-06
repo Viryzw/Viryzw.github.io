@@ -43,6 +43,7 @@ Selected projects 与 Blogs、Slides 同级，使用相同的折叠箭头，Sele
 | Zhihai2025 | `assets/projects/zhihai2025/video.mp4` | 同目录 `poster.jpg` |
 | Zhihang2024 | `assets/projects/zhihang2024/video.mp4` | 同目录 `poster.jpg` |
 | NPUcore-BLOSSOM | `assets/projects/npucore-blossom/video.mp4` | 同目录 `poster.jpg` |
+| Human-to-Robot Handovers | 照片项目，无视频 | `assets/projects/human-to-robot-handovers/poster.jpg` |
 
 文件名区分大小写。添加后重新构建/发布，页面自动显示视频；推荐使用压缩后的 H.264 MP4。演示区统一为 Zhihang2025 的 16:10 比例，视频等比完整显示，不裁切或拉伸。已有视频的 `poster.jpg` 为首帧；没有静态封面时，浏览器会自动加载首帧，默认不播放。鼠标移入播放，移开暂停并保留最后一帧，再次移入续播。手机点击切换播放/暂停，键盘聚焦及空格/回车也可操作。视频滚出视野或切到其他标签页时暂停。缺少视频时显示封面，视频与封面都缺少时演示区留空。
 
