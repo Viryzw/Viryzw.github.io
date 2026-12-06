@@ -29,5 +29,6 @@ The folder name is derived from the project name: lowercase with spaces replaced
 Without a video, an existing poster is displayed. Without either file, the
 demo area stays blank until you add media; no text placeholder is shown.
 
-Optional repo metadata in homepage.json: url, description and authors.
+Optional repo metadata in homepage.json: url, date, description and authors.
+The date appears after the category, separated by ｜. Leave it empty to hide it.
 Omit url to display the project title without a Code link.

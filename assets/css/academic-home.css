@@ -59,6 +59,7 @@ h2[id], #top { scroll-margin-top: 72px; }
 .project-title a { color: #1e354e; }
 .project-title a:hover { color: #111; }
 .project-card .project-topic { margin: 0 0 9px; color: #2f5fb3; font-size: 13px; line-height: 1.45; }
+.project-date { white-space: nowrap; }
 .project-card .project-authors { margin: 0 0 9px; color: #777; font-size: 12px; line-height: 1.5; }
 .project-description, .project-description p { margin: 0 0 10px; color: #666; font-size: 14px; line-height: 1.55; }
 .project-links { display: flex; flex-wrap: wrap; gap: 12px; }

@@ -33,7 +33,7 @@ Selected projects 在 `research` 下的 `Selected projects` 数组中按主题�
 
 Selected projects 与 Blogs、Slides 同级，使用相同的折叠箭头，Selected projects 默认展开，Blogs、Slides 默认收起。收起项目时暂停视频。所有主题都为空时隐藏整个 Selected projects 栏目。
 
-展开后项目以三列卡片显示，平板两列、手机单列；分类显示在各卡片的标题下方。可选 `description`、`authors` 字段用于补充项目说明和参与者。
+展开后项目以三列卡片显示，平板两列、手机单列；分类显示在各卡片的标题下方。可选 `date` 字段显示在分类右侧，例如 `"date": "2025"` 显示为 `Unmanned systems ｜ 2025`；省略或留空时不显示日期和分隔符。可选 `description`、`authors` 字段用于补充项目说明和参与者。
 
 视频与封面按固定路径自动识别，无需在 JSON 增加视频配置：
 

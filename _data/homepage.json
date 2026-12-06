@@ -7,7 +7,7 @@
     "cv": "[CV](/assets/cv.pdf)",
     "bio": [
       "I'm currently a fourth-year undergraduate student at Northwestern Polytechnical University (NPU).",
-      "From September 2027, I will pursue my Ph.D. through a joint doctoral program between the [Shanghai AI Laboratory (PJLAB)](https://www.shlab.org.cn) and the University of Science and Technology of China (USTC), advised by Prof. [Bin Zhao](https://teacher.nwpu.edu.cn/binzhao.html) and Prof. [Xing Xie](https://scholar.google.com/citations?user=5EQfAFIAAAAJ&hl=en)."
+      "From September 2027, I will pursue my Ph.D. through a joint doctoral program between the [Shanghai AI Laboratory (PJLAB)](https://www.shlab.org.cn) and the University of Science and Technology of China (USTC), advised by Prof. [Bin Zhao](https://vone-zhao.github.io) and Prof. [Xing Xie](https://scholar.google.com/citations?user=5EQfAFIAAAAJ&hl=en)."
     ],
     "links": [
       {
@@ -41,21 +41,21 @@
       {
         "name": "Unmanned systems",
         "repos": [
-          { "name": "Zhihang2025", "url": "https://github.com/the-very-pulse-of-that-machine/SH10" },
-          { "name": "Zhihai2025", "url": "https://github.com/learswjning/SH14" },
-          { "name": "Zhihang2024" }
+          { "name": "Zhihang2025", "date": "Jul. 2025 – Jan. 2026", "url": "https://github.com/the-very-pulse-of-that-machine/SH10" },
+          { "name": "Zhihai2025", "date": "Jul. 2025 - Nov. 2025", "url": "https://github.com/learswjning/SH14" },
+          { "name": "Zhihang2024", "date": "Jul. 2024 - Dec. 2024" }
         ]
       },
       {
         "name": "OS kernel development",
         "repos": [
-          { "name": "NPUcore-BLOSSOM", "url": "https://gitlab.eduxiji.net/T202510699995278/oskernel2025-npucore-blossom" }
+          { "name": "NPUcore-BLOSSOM", "date": "Mar. 2025 - Aug. 2025", "url": "https://gitlab.eduxiji.net/T202510699995278/oskernel2025-npucore-blossom" }
         ]
       },
       {
         "name": "robotics",
         "repos": [
-          { "name": "Human-to-Robot Handovers" }
+          { "name": "Human-to-Robot Handovers", "date": "Jan. 2026 - Feb. 2026" }
         ]
       }
     ],

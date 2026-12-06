@@ -1,4 +1,5 @@
 {% assign project = include.project %}
+{% assign project_date = project.date | default: '' | strip %}
 {% assign project_slug = project.name | slugify %}
 {% assign media_directory = '/assets/projects/' | append: project_slug %}
 {% assign video_path = media_directory | append: '/video.mp4' %}
@@ -18,7 +19,7 @@
     {% endif %}
   </div>
   <h4 class="project-title">{% if project.url and project.url != '' %}<a href="{{ project.url | escape }}" target="_blank" rel="noopener noreferrer">{{ project.name | escape }}</a>{% else %}{{ project.name | escape }}{% endif %}</h4>
-  <p class="project-topic">{{ include.topic | escape }}</p>
+  <p class="project-topic">{{ include.topic | escape }}{% if project_date != '' %} ｜ <span class="project-date">{{ project_date | escape }}</span>{% endif %}</p>
   {% if project.authors %}<p class="project-authors">{{ project.authors | markdownify | remove: '<p>' | remove: '</p>' }}</p>{% endif %}
   {% if project.description %}<div class="project-description">{{ project.description | markdownify }}</div>{% endif %}
   {% if project.url and project.url != '' %}<div class="project-links"><a href="{{ project.url | escape }}" target="_blank" rel="noopener noreferrer">Code</a></div>{% endif %}
