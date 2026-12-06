@@ -42,8 +42,9 @@ h2[id], #top { scroll-margin-top: 72px; }
 .profile-photo img { width: 100%; height: auto; display: block; }
 .text-section { padding: 20px; }
 @media (min-width: 1066px) {
-  #research { margin-top: 4px; }
+  #research { margin-top: 22px; }
 }
+#slides { margin-bottom: 0; }
 .resource-toggle { position: relative; display: inline-block; margin-left: -22px; padding: 0 0 0 22px; border: 0; background: none; color: inherit; font: inherit; text-align: left; }
 .resource-arrow { position: absolute; left: 3px; top: 50%; width: 8px; height: 8px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-70%) rotate(45deg); opacity: 0; pointer-events: none; }
 .resource-toggle[aria-expanded='true'] .resource-arrow { transform: translateY(-25%) rotate(225deg); }
@@ -127,6 +128,8 @@ h2[id], #top { scroll-margin-top: 72px; }
   .news-item { grid-template-columns: 120px minmax(0, 1fr); column-gap: 16px; }
   .experience-list .news-item { grid-template-columns: 1fr; row-gap: 4px; }
   h2 { margin-top: 32px; font-size: 25px; }
+  #research { margin-top: 70px; }
+  #news, #experience { margin-top: 56px; }
   .fixed-block { padding: 0 16px; gap: 20px; }
   .fixed-nav a { font-size: 14px; }
   .paper-entry { grid-template-columns: 1fr; gap: 18px; padding: 14px; }
