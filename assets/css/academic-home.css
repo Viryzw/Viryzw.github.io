@@ -41,6 +41,9 @@ h2[id], #top { scroll-margin-top: 72px; }
 .cv-link::before { content: '\f1c1'; display: inline-block; margin-right: 8px; color: #666; font-family: 'Home Solid'; font-weight: 900; line-height: 1; }
 .profile-photo img { width: 100%; height: auto; display: block; }
 .text-section { padding: 20px; }
+@media (min-width: 1066px) {
+  #research { margin-top: 4px; }
+}
 .resource-toggle { position: relative; display: inline-block; margin-left: -22px; padding: 0 0 0 22px; border: 0; background: none; color: inherit; font: inherit; text-align: left; }
 .resource-arrow { position: absolute; left: 3px; top: 50%; width: 8px; height: 8px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-70%) rotate(45deg); opacity: 0; pointer-events: none; }
 .resource-toggle[aria-expanded='true'] .resource-arrow { transform: translateY(-25%) rotate(225deg); }
