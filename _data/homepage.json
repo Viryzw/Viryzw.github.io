@@ -35,7 +35,8 @@
   },
   "research": {
     "text": [
-      "My goal is to enable general-purpose humanoid robots to move, interact, and work alongside people safely and reliably in the real world. To this end, my research focuses on whole-body control and loco-manipulation, seeking to harness the remarkable capabilities of frontier models while preserving the stability and robustness of model-based control."
+      "My goal is to enable general-purpose humanoid robots to move, interact, and work alongside people safely and reliably in the real world. To this end, my research focuses on whole-body control and loco-manipulation, seeking to harness the remarkable capabilities of frontier models while preserving the stability and robustness of model-based control.",
+      "Previously, I worked primarily on collaborative unmanned systems and computer vision."
     ],
 
     "Selected projects": [
