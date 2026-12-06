@@ -249,12 +249,7 @@ defaults:
       path: ""
       type: blogs
     values:
-      layout: single
-      author_profile: true
-      read_time: true
-      comments: true
-      share: true
-      related: true
+      layout: academic-blog
   # _posts
   - scope:
       path: ""

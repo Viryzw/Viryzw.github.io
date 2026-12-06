@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="{{ page.lang | default: 'zh-CN' }}">
+{% assign home = site.data.homepage %}
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }} | {{ home.profile.name | escape }}</title>
+  <meta name="description" content="{{ page.description | default: page.title | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:title" content="{{ page.title | escape }}">
+  <meta property="og:type" content="{% if page.collection == 'blogs' %}article{% else %}website{% endif %}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <link rel="icon" href="{{ '/images/favicon.ico' | relative_url }}">
+  <link rel="preload" href="{{ '/assets/fonts/lato/lato-regular.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/academic-home.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/academic-blog.css' | relative_url }}">
+  {% if page.collection == 'blogs' %}
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" id="MathJax-script"></script>
+  {% endif %}
+</head>
+<body class="blog-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="fixed-block">
+    <a href="{{ '/' | relative_url }}" class="fixed-name anocolor" aria-label="{{ home.profile.name | escape }} — homepage">{{ home.profile.name }}</a>
+  </header>
+  <main id="main" class="blog-main">
+    <article aria-labelledby="blog-title">
+      <h1 id="blog-title" class="blog-title">{{ page.title | escape }}</h1>
+      <div class="blog-content">{{ content }}</div>
+    </article>
+  </main>
+</body>
+</html>

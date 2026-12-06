@@ -6,6 +6,7 @@
 - 主页模板：`_layouts/academic-home.html`；样式：`assets/css/academic-home.css`；交互：`assets/js/academic-home.js`。
 - `preprints`、`publications`、`services`、`teaching` 为空时隐藏对应栏目和导航；之后填入资料即可显示。旧模板中的示例论文不会自动进入新主页。
 - Research 下的 Blogs 和 Slides 由 `research.Blogs`、`research.Slides` 数组配置，各条目使用 `name` 和 `url`；CV 等原页面和导航配置继续保留。
+- `_blogs` 文章及博客归档使用独立的白底版式，顶部姓名链接返回主页。模板为 `_layouts/academic-blog.html`，正文样式为 `assets/css/academic-blog.css`，支持公式、代码高亮和自适应图片。
 - 原站完整备份：`backups/2026-12-06-before-homepage-redesign/original-site.tar.gz`，附 SHA-256 清单；备份目录已从 Jekyll 发布中排除。恢复时先解压到独立目录，核对后再复制需要的文件。
 - 继续使用原来的 `bundle exec jekyll serve` 本地预览及 GitHub Pages 发布流程。
 
