@@ -166,6 +166,7 @@ include:
   - _pages
   - files
 exclude:
+  - backups
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache

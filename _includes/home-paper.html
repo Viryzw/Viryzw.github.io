@@ -1,0 +1,25 @@
+{% assign paper = include.paper %}
+{% assign paper_id = paper.id | prepend: '-' | prepend: include.prefix %}
+<article class="paper-entry{% if paper.selected %} pub-selected{% endif %}" data-publication="{{ include.prefix }}">
+  <div class="paper-media">
+    {% if paper.video %}
+    <button type="button" class="media-preview" data-media="{{ paper.video | relative_url }}" data-media-type="video" aria-label="Enlarge preview for {{ paper.title | escape }}">
+      <video autoplay loop muted playsinline preload="none"{% if paper.image %} poster="{{ paper.image | relative_url }}"{% endif %}><source data-src="{{ paper.video | relative_url }}" type="video/mp4"></video>
+    </button>
+    {% elsif paper.image %}
+    <button type="button" class="media-preview" data-media="{{ paper.image | relative_url }}" data-media-type="image" aria-label="Enlarge preview for {{ paper.title | escape }}"><img src="{{ paper.image | relative_url }}" alt="{{ paper.title | escape }} preview" loading="lazy"></button>
+    {% endif %}
+  </div>
+  <div class="paper-copy">
+    <h3 class="paper-title">{% if paper.url %}<a class="anocolor" href="{{ paper.url | escape }}" target="_blank" rel="noopener noreferrer">{{ paper.title }}</a>{% else %}{{ paper.title }}{% endif %}</h3>
+    <div>{{ paper.authors | markdownify }}</div>
+    <div><em>{{ paper.venue }}</em>, {{ paper.year }}{% if paper.award %} <span class="paper-award">({{ paper.award }})</span>{% endif %}</div>
+    <div class="paper-links">
+      {% if paper.abstract %}<button type="button" data-disclosure="{{ paper_id }}-abstract" aria-controls="{{ paper_id }}-abstract" aria-expanded="false">abstract</button><span> | </span>{% endif %}
+      {% for link in paper.links %}<a href="{{ link.url | escape }}" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>{% unless forloop.last %}<span> | </span>{% endunless %}{% endfor %}
+      {% if paper.bibtex %}{% if paper.links.size > 0 %}<span> | </span>{% endif %}<button type="button" data-disclosure="{{ paper_id }}-bibtex" aria-controls="{{ paper_id }}-bibtex" aria-expanded="false">bibtex</button>{% endif %}
+    </div>
+    {% if paper.abstract %}<div id="{{ paper_id }}-abstract" class="paper-abstract" hidden>{{ paper.abstract | markdownify }}</div>{% endif %}
+    {% if paper.bibtex %}<div id="{{ paper_id }}-bibtex" class="paper-citation" hidden><pre>{{ paper.bibtex | escape }}</pre><button type="button" class="copy-citation">Copy citation</button><span class="copy-status" role="status"></span></div>{% endif %}
+  </div>
+</article>

@@ -1,3 +1,34 @@
+# 主页改版（2026-12-06）
+
+主页按 [Xiaoxuan Ma 的主页](https://shirleymaxx.github.io/) 的版式重建，使用本站已有个人资料。现有 Academic Pages 页面、博客、Slides、CV 和附件继续保留。
+
+- 编辑个人资料、Research、News 和主页栏目：`_data/homepage.json`。
+- 主页模板：`_layouts/academic-home.html`；样式：`assets/css/academic-home.css`；交互：`assets/js/academic-home.js`。
+- `preprints`、`publications`、`services`、`teaching` 为空时隐藏对应栏目和导航；之后填入资料即可显示。旧模板中的示例论文不会自动进入新主页。
+- 博客、Slides、CV 等入口暂未接入新主页，原文件和导航配置都在原位置，等待后续调整。
+- 原站完整备份：`backups/2026-12-06-before-homepage-redesign/original-site.tar.gz`，附 SHA-256 清单；备份目录已从 Jekyll 发布中排除。恢复时先解压到独立目录，核对后再复制需要的文件。
+- 继续使用原来的 `bundle exec jekyll serve` 本地预览及 GitHub Pages 发布流程。
+
+论文数据示例（仅供编辑时参考，不会显示在页面上）：
+
+```json
+{
+  "id": "unique-paper-id",
+  "title": "Paper title",
+  "authors": "**Zhengwei Yang**, Coauthor",
+  "venue": "Conference",
+  "year": 2026,
+  "selected": true,
+  "url": "https://example.com/project/",
+  "image": "/images/paper-preview.jpg",
+  "links": [{ "label": "paper", "url": "https://example.com/paper.pdf" }],
+  "abstract": "Abstract text.",
+  "bibtex": "@inproceedings{example, title={Paper title}, year={2026}}"
+}
+```
+
+将条目加入 `preprints` 或 `publications` 数组即可；可选 `video` 字段用于 MP4 预览。`services` 和 `teaching` 使用 Markdown 字符串数组。Lato 字体随站点提供，许可证见 `assets/fonts/lato/OFL.txt`。
+
 # Academic Pages
 **Academic Pages is a GitHub Pages template for personal and professional portfolio-oriented websites.**
 
