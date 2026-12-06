@@ -54,8 +54,8 @@
         {% assign project_count = project_count | plus: repo_count %}
       {% endfor %}
       {% if project_count > 0 %}
-      <h3 id="projects"><button type="button" class="resource-toggle" data-disclosure="projects-content" aria-controls="projects-content" aria-expanded="false"><span class="resource-arrow" aria-hidden="true"></span>Selected projects</button></h3>
-      <div id="projects-content" class="project-grid" hidden>
+      <h3 id="projects">Selected projects</h3>
+      <div id="projects-content" class="project-grid">
         {% for group in home.research['Selected projects'] %}
           {% for project in group.repos %}
             {% include home-project.html project=project topic=group.name %}

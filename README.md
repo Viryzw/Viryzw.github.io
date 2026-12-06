@@ -30,7 +30,7 @@ Selected projects 在 `research` 下的 `Selected projects` 数组中按主题�
 ]
 ```
 
-Selected projects 与 Blogs、Slides 同级，并使用相同的默认收起交互。没有仓库的主题会隐藏；所有主题都为空时隐藏整个 Selected projects 栏目。
+Selected projects 与 Blogs、Slides 同级，项目卡片直接展示；Blogs、Slides 默认收起。所有主题都为空时隐藏整个 Selected projects 栏目。
 
 展开后项目以三列卡片显示，平板两列、手机单列；分类显示在各卡片的标题下方。可选 `description`、`authors` 字段用于补充项目说明和参与者。
 
@@ -42,7 +42,7 @@ Selected projects 与 Blogs、Slides 同级，并使用相同的默认收起交�
 | Zhihai2025 | `assets/projects/zhihai2025/video.mp4` | 同目录 `poster.jpg` |
 | NPUcore-BLOSSOM | `assets/projects/npucore-blossom/video.mp4` | 同目录 `poster.jpg` |
 
-文件名区分大小写。添加后重新构建/发布，页面自动显示视频；推荐使用压缩后的 H.264 MP4。鼠标移入播放，移开暂停并保留最后一帧，再次移入续播。手机点击切换播放/暂停，键盘聚焦及空格/回车也可操作。收起栏目、视频滚出视野或切到其他标签页时暂停。缺少视频时显示封面，缺少封面时显示文字封面。
+文件名区分大小写。添加后重新构建/发布，页面自动显示视频；推荐使用压缩后的 H.264 MP4。鼠标移入播放，移开暂停并保留最后一帧，再次移入续播。手机点击切换播放/暂停，键盘聚焦及空格/回车也可操作。视频滚出视野或切到其他标签页时暂停。缺少视频时显示封面，缺少封面时显示文字封面。
 
 添加 Blogs 和 Slides 条目（数组顺序就是页面顺序，空数组隐藏对应栏目）：
 
