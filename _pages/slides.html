@@ -5,17 +5,19 @@ permalink: /slides/
 author_profile: true
 ---
 
+{%- assign slides_collection = site.collections | where: 'label', 'slides' | first -%}
 {%- capture slide_records -%}
-  {%- for slide in site.static_files -%}
+  {%- for slide in slides_collection.files -%}
     {%- assign slide_extension = slide.extname | downcase -%}
-    {%- if slide.path contains '/files/slides/' and slide_extension == '.pdf' -%}
+    {%- if slide_extension == '.pdf' -%}
       {%- assign slide_stem = slide.name | remove: slide.extname -%}
       {%- assign slide_parts = slide_stem | split: '-' -%}
       {%- assign topic_part_count = slide_parts.size | minus: 3 -%}
       {%- assign slide_title = slide_parts | slice: 0, topic_part_count | join: '-' -%}
       {%- assign slide_date_parts = slide_parts | slice: -3, 3 -%}
       {%- assign slide_date = slide_date_parts | join: '-' -%}
-      {{- slide_date -}}|||{{- slide_title -}}|||{{- slide.path -}};;;
+      {%- assign slide_url = slide.path | split: '_slides/' | last | prepend: '/slides/' -%}
+      {{- slide_date -}}|||{{- slide_title -}}|||{{- slide_url -}};;;
     {%- endif -%}
   {%- endfor -%}
 {%- endcapture -%}
@@ -87,7 +89,7 @@ author_profile: true
     <div class="slides-library__empty">
       <i class="fa-solid fa-file-circle-plus" aria-hidden="true"></i>
       <h2>No slides yet</h2>
-      <p>Add a PDF named <code>topic-YYYY-MM-DD.pdf</code> to the <code>files/slides</code> folder and it will appear here automatically.</p>
+      <p>Add a PDF named <code>topic-YYYY-MM-DD.pdf</code> to the <code>_slides</code> folder and it will appear here automatically.</p>
     </div>
   {% endif %}
 </div>

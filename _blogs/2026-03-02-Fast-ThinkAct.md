@@ -1,3 +1,9 @@
+---
+title: "Fast-ThinkAct"
+date: 2026-03-02
+permalink: /blog/fast-thinkact/
+---
+
 ### 2026_03_02 Report
 
 ---
@@ -8,11 +14,11 @@
 - incorporating intermediate thinking processes（explicit CoT）：suffer from high inference latency due to  lengthy reasoning traces
 - reasoning dropout：risks performance degradation due to critical information loss
 
-![1](..\images\img-report2\1.png)
+![1](/images/img-report2/1.png)
 
 #### 2. Fast-ThinkAct
 
-![2](..\images\img-report2\2.png)
+![2](/images/img-report2/2.png)
 
 ##### 2.1. Verbalizable Latent CoT by Reward Preferences
 
@@ -98,16 +104,16 @@ where
 
 #### 4. Results
 
-![3](..\images\img-report2\3.png)
+![3](/images/img-report2/3.png)
 
 - enables long-horizon planning
 
-![4](..\images\img-report2\4.png)
+![4](/images/img-report2/4.png)
 
 - enables failure recovery
 
-![5](..\images\img-report2\5.png)
+![5](/images/img-report2/5.png)
 
 - enables few-shot adaptation
 
-![6](..\images\img-report2\6.png)
+![6](/images/img-report2/6.png)

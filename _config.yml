@@ -222,6 +222,12 @@ kramdown:
 
 # These settings control the types of collections used by the template
 collections:
+  blogs:
+    output: true
+    permalink: /blog/:name/
+  slides:
+    output: true
+    permalink: /slides/:path
   teaching:
     output: true
     permalink: /:collection/:path/
@@ -238,6 +244,17 @@ collections:
 
 # These settings control how pages and collections are included in the site
 defaults:
+  # _blogs
+  - scope:
+      path: ""
+      type: blogs
+    values:
+      layout: single
+      author_profile: true
+      read_time: true
+      comments: true
+      share: true
+      related: true
   # _posts
   - scope:
       path: ""

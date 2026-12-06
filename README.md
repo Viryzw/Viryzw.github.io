@@ -15,18 +15,18 @@
 "Blogs": [
   {
     "name": "Pi and IndoorUAV",
-    "url": "_posts/2026-02-05-Pi-and-IndoorUAV.md"
+    "url": "_blogs/2026-02-05-Pi-and-IndoorUAV.md"
   }
 ],
 "Slides": [
   {
     "name": "PI",
-    "url": "/files/slides/PI-2026-02-05.pdf"
+    "url": "_slides/PI-2026-02-05.pdf"
   }
 ]
 ```
 
-博客 `url` 可以填写 `_posts/...md`、`/_posts/...md` 或包含 `_posts/` 的本机完整路径，模板会查找文章并使用其实际网页地址；建议使用项目相对路径。也可以直接填写站内网页地址或外部 HTTPS 地址。Slides 支持 `/files/slides/...pdf` 和本站 `files` 目录内的本机完整路径。
+博客放在 `_blogs`，幻灯片 PDF 放在 `_slides`；两个目录都已配置为 Jekyll 集合并启用输出。博客 `url` 可以填写 `_blogs/...md`、`/_blogs/...md` 或包含 `_blogs/` 的本机完整路径，模板会查找文章并使用其实际网页地址；建议使用项目相对路径。Slides 的 `_slides/...pdf` 会自动转换为公开的 `/slides/...pdf`。也可以直接填写站内网页地址或外部 HTTPS 地址。原来的 `_posts/...md` 和 `/files/slides/...pdf` 配置写法仍兼容已迁移的文件。
 
 新博客须在文件开头添加 Jekyll front matter，例如：
 
@@ -38,7 +38,7 @@ permalink: /blog/your-post/
 ---
 ```
 
-没有 front matter、文件不存在或未发布的博客不会生成网页，此时主页只显示条目名称。文章图片应使用 `/images/...` 这样的网页路径。新增条目或文章后，需重新构建/发布才会在网页中显示。
+没有 front matter 的 Markdown 不会生成文章网页；文件不存在或未发布的博客在主页只显示条目名称。文章图片应使用 `/images/...` 这样的网页路径。新增条目或文章后，需重新构建/发布才会在网页中显示。修改集合配置后，本地 `jekyll serve` 需要重启。
 
 论文数据示例（仅供编辑时参考，不会显示在页面上）：
 

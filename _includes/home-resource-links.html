@@ -2,13 +2,27 @@
   {% for item in include.items %}
     {% assign resource_url = item.url %}
     {% unless resource_url contains '://' %}
-    {% if resource_url contains '_posts/' %}
-      {% assign post_path = resource_url | split: '_posts/' | last | prepend: '_posts/' %}
-      {% assign post = site.posts | where: 'path', post_path | first %}
-      {% assign resource_url = post.url %}
-    {% elsif resource_url contains '/Users/' and resource_url contains '/files/' %}
-      {% assign resource_url = resource_url | split: '/files/' | last | prepend: '/files/' %}
-    {% endif %}
+      {% if resource_url contains '_blogs/' %}
+        {% assign blog_path = resource_url | split: '_blogs/' | last | prepend: '_blogs/' %}
+        {% assign blog = site.blogs | where: 'path', blog_path | first %}
+        {% assign resource_url = blog.url %}
+      {% elsif resource_url contains '_posts/' %}
+        {% assign post_path = resource_url | split: '_posts/' | last | prepend: '_posts/' %}
+        {% assign post = site.posts | where: 'path', post_path | first %}
+        {% if post %}
+          {% assign resource_url = post.url %}
+        {% else %}
+          {% assign blog_path = post_path | replace_first: '_posts/', '_blogs/' %}
+          {% assign blog = site.blogs | where: 'path', blog_path | first %}
+          {% assign resource_url = blog.url %}
+        {% endif %}
+      {% elsif resource_url contains '_slides/' %}
+        {% assign resource_url = resource_url | split: '_slides/' | last | prepend: '/slides/' %}
+      {% elsif resource_url contains '/files/slides/' %}
+        {% assign resource_url = resource_url | split: '/files/slides/' | last | prepend: '/slides/' %}
+      {% elsif resource_url contains '/Users/' and resource_url contains '/files/' %}
+        {% assign resource_url = resource_url | split: '/files/' | last | prepend: '/files/' %}
+      {% endif %}
     {% endunless %}
     <li>
       {% if resource_url and resource_url != '' %}
