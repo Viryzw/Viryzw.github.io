@@ -34,8 +34,7 @@
   },
   "research": {
     "text": [
-      "My research focuses on whole-body control and loco-manipulation for humanoid robots, particularly on how to integrate high-level models with low-level controllers.",
-      "My previous experience covers computer vision, operating systems, and coordination among unmanned systems."
+      "My research focuses on whole-body control and loco-manipulation for humanoid robots. Specifically, I aim to bridge the remarkable capabilities of frontier models with the stability and robustness of model-based control to advance general-purpose robotics."
     ],
     "projects": [
       {
