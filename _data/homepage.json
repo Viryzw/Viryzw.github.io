@@ -97,55 +97,59 @@
   },
   "news": [
     {
-      "date": "🏆 Dec. 2026",
+      "date": "12/2026",
       "text": "[Received the BYD Scholarship at NPU.](https://www.byd.com/us)"
     },
     {
-      "date": "🎓 Sep. 2026",
-      "text": "Received my Ph.D. offer."
+      "date": "09/2026",
+      "text": "[Received my Ph.D. admission offer from USTC.](https://en.ustc.edu.cn)"
     },
     {
-      "date": "🤵 Mar. 2026",
+      "date": "07/2026",
+      "text": "[Received my Ph.D. admission offer from Shanghai AI Lab.](https://www.shlab.org.cn)"
+    },
+    {
+      "date": "02/2026",
+      "text": "[My first invention patent application (Publication No. CN121978890A) was published.](https://epub.cnipa.gov.cn/patent/CN121978890A)"
+    },
+    {
+      "date": "03/2026",
       "text": "[Selected to attend the 13th Oxford China Forum.](https://mp.weixin.qq.com/s/wW6LyKkm35TEGHAqVGmcvw)"
     },
     {
-      "date": "📝 Feb. 2026",
-      "text": "My first paper received scores of 421 → 441 (333) at CVPR 2026 but was ultimately rejected."
+      "date": "02/2026",
+      "text": "[My first paper received scores of 421 → 441 (333) at CVPR 2026 but was ultimately rejected.](https://cvpr.thecvf.com/Conferences/2026)"
     },
     {
-      "date": "📄 Feb. 2026",
-      "text": "My first invention patent application was filed."
-    },
-    {
-      "date": "🤖 Jan. 2026",
+      "date": "01/2026",
       "text": "[Participated in the Winter Camp hosted by AIR, Tsinghua University.](https://air.tsinghua.edu.cn)"
     },
     {
-      "date": "✈️ Jan. 2026",
+      "date": "01/2026",
       "text": "[Team GUONAN participated in the 3rd “Zhihang Cup” (AVIC).](https://news.qq.com/rain/a/20260204A01MVJ00)"
     },
     {
-      "date": "🏆 Dec. 2025",
+      "date": "12/2025",
       "text": "[Received the National Scholarship at NPU.](https://en.nwpu.edu.cn)"
     },
     {
-      "date": "✈️ Oct. 2025",
+      "date": "10/2025",
       "text": "[Team GUONAN won First Prize in the Zhihang track (AVIC), 19th Challenge Cup.](https://en.avic.com)"
     },
     {
-      "date": "✈️ Oct. 2025",
+      "date": "10/2025",
       "text": "[Team GUONAN won Excellence Award in the Zhihai track (CSSC), 19th Challenge Cup.](http://www.cssc.net.cn)"
     },
     {
-      "date": "💻 Aug. 2025",
+      "date": "08/2025",
       "text": "[NPUcore-BLOSSOM won Second Prize in the OS Kernel Implementation Track, CSCC 2025.](https://gitlab.eduxiji.net/educg-group-36002-2710490/oskernel2025-npucore-blossom)"
     },
     {
-      "date": "✈️ Dec. 2024",
+      "date": "12/2024",
       "text": "[Team GUONAN participated in the 2nd “Zhihang Cup” (AVIC).](https://cloud.tencent.com/developer/article/2481843)"
     },
     {
-      "date": "✈️ Nov. 2024",
+      "date": "11/2024",
       "text": "[Team GUONAN won the Grand Prize in the Zhihang track (AVIC), 19th Challenge Cup.](https://en.avic.com)"
     }
   ],
