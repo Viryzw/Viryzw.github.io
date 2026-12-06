@@ -46,7 +46,7 @@
 
     <section class="text-section" aria-labelledby="research">
       <h2 id="research">Research</h2>
-      {{ home.research.text | markdownify }}
+      {% for paragraph in home.research.text %}{{ paragraph | markdownify }}{% endfor %}
       {% if home.research.projects.size > 0 %}
       <h3>Selected projects</h3>
       <div class="selected-projects">

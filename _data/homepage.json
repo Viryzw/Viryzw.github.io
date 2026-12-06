@@ -33,7 +33,10 @@
     ]
   },
   "research": {
-    "text": "Building upon my engineering experience in UAV systems and computer vision, I aim to explore embodied AI, including Vision-Language-Action (VLA) models, world models, multimodal large language models, and spatial intelligence, as well as efficient inference through hardware–software co-design.",
+    "text": [
+      "My research focuses on whole-body control and loco-manipulation for humanoid robots, particularly on how to integrate high-level models with low-level controllers.",
+      "My previous experience covers computer vision, operating systems, and coordination among unmanned systems."
+    ],
     "projects": [
       {
         "label": "Systems",
