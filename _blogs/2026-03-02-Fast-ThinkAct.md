@@ -4,7 +4,7 @@ date: 2026-03-02
 permalink: /blog/fast-thinkact/
 ---
 
-### 2026_03_02 Report
+### 2026-03-02 Report
 
 ---
 
