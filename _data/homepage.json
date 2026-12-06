@@ -6,8 +6,7 @@
     "photo_alt": "Zhengwei Yang",
     "bio": [
       "I'm currently a fourth-year undergraduate student at Northwestern Polytechnical University (NPU).",
-      "From September 2027, I will pursue my Ph.D. through a joint doctoral program between the [Shanghai AI Laboratory (PJLAB)](https://www.shlab.org.cn) and the University of Science and Technology of China (USTC), advised by Prof. [Bin Zhao](https://teacher.nwpu.edu.cn/binzhao.html) and Prof. [Xing Xie](https://scholar.google.com/citations?user=5EQfAFIAAAAJ&hl=en).",
-      "Over the past few years, I have worked closely with Prof. [Jianlin Chen](https://teacher.nwpu.edu.cn/person/2021050012) and Dr. Yuqing Yang."
+      "From September 2027, I will pursue my Ph.D. through a joint doctoral program between the [Shanghai AI Laboratory (PJLAB)](https://www.shlab.org.cn) and the University of Science and Technology of China (USTC), advised by Prof. [Bin Zhao](https://teacher.nwpu.edu.cn/binzhao.html) and Prof. [Xing Xie](https://scholar.google.com/citations?user=5EQfAFIAAAAJ&hl=en)."
     ],
     "links": [
       {
@@ -157,5 +156,19 @@
   "publications": [],
   "services": [],
   "teaching": [],
+  "experience": [
+    {
+      "date": "09/2026 - Present",
+      "text": "[Research interning at IPEC.](https://www.pjlab-ipec.com/)"
+    },
+    {
+      "date": "08/2025 - 08/2026",
+      "text": "[Research internship advised by Dr. Yuqing Yang.](https://orcid.org/0000-0002-2110-9318)"
+    },
+    {
+      "date": "11/2023 - 08/2026",
+      "text": "[Engineering internship advised by Prof. Jianlin Chen.](https://teacher.nwpu.edu.cn/person/2021050012)"
+    }
+  ],
   "updated": "12/2026"
 }

@@ -15,7 +15,7 @@
   <link rel="icon" href="{{ '/images/favicon.ico' | relative_url }}">
   <link rel="preload" href="{{ '/assets/fonts/lato/lato-regular.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/academic-home.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-  <script src="{{ '/assets/js/academic-home.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/academic-home.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -27,6 +27,7 @@
       {% if home.publications.size > 0 %}<a href="#publications">Publications</a>{% endif %}
       {% if home.services.size > 0 %}<a href="#services">Services</a>{% endif %}
       {% if home.teaching.size > 0 %}<a href="#teaching">Teaching</a>{% endif %}
+      {% if home.experience.size > 0 %}<a href="#experience">Experience</a>{% endif %}
     </nav>
   </header>
   <main id="main" class="homepage">
@@ -54,14 +55,11 @@
       {% endfor %}
       {% if project_count > 0 %}
       <h3 id="projects"><button type="button" class="resource-toggle" data-disclosure="projects-content" aria-controls="projects-content" aria-expanded="false"><span class="resource-arrow" aria-hidden="true"></span>Selected projects</button></h3>
-      <div id="projects-content" hidden>
+      <div id="projects-content" class="project-grid" hidden>
         {% for group in home.research['Selected projects'] %}
-          {% if group.repos.size > 0 %}
-          <div class="project-group">
-            <h4>{{ group.name | escape }}</h4>
-            {% include home-resource-links.html items=group.repos %}
-          </div>
-          {% endif %}
+          {% for project in group.repos %}
+            {% include home-project.html project=project topic=group.name %}
+          {% endfor %}
         {% endfor %}
       </div>
       {% endif %}
@@ -119,6 +117,20 @@
     {% if home.teaching.size > 0 %}
     <section class="text-section" aria-labelledby="teaching"><h2 id="teaching">Teaching</h2>
       {% for item in home.teaching %}{{ item | markdownify }}{% endfor %}
+    </section>
+    {% endif %}
+
+    {% if home.experience.size > 0 %}
+    <section class="text-section" aria-labelledby="experience">
+      <h2 id="experience">Experience</h2>
+      <div class="experience-list">
+        {% for item in home.experience %}
+        <div class="news-item">
+          <span class="news-date">{{ item.date }}</span>
+          <div class="news-text">{{ item.text | markdownify }}</div>
+        </div>
+        {% endfor %}
+      </div>
     </section>
     {% endif %}
 

@@ -1,6 +1,7 @@
 'use strict';
 
 (() => {
+  const projectPreviewPauses = new Map();
   const header = document.querySelector('.fixed-block');
   const updateHeader = () => { header.hidden = window.scrollY <= 200; };
   window.addEventListener('scroll', updateHeader, { passive: true });
@@ -11,6 +12,9 @@
       const panel = document.getElementById(button.dataset.disclosure);
       panel.hidden = !panel.hidden;
       button.setAttribute('aria-expanded', String(!panel.hidden));
+      if (panel.hidden) {
+        panel.querySelectorAll('[data-project-video]').forEach(video => projectPreviewPauses.get(video)?.());
+      }
     });
   });
 
@@ -41,6 +45,59 @@
   });
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const projectObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) projectPreviewPauses.get(entry.target)?.();
+    });
+  }) : null;
+  document.querySelectorAll('[data-project-video]').forEach(video => {
+    const preview = video.closest('.project-preview');
+    let wantsPlayback = false;
+    function pause() {
+      wantsPlayback = false;
+      video.pause();
+    }
+    function play() {
+      wantsPlayback = true;
+      video.play().then(() => {
+        if (!wantsPlayback) video.pause();
+      }).catch(() => {});
+    }
+    video.addEventListener('playing', () => {
+      preview.classList.add('has-project-frame');
+      if (!wantsPlayback) video.pause();
+    });
+    preview.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'touch' && !reduceMotion) play();
+    });
+    preview.addEventListener('pointerleave', event => {
+      if (event.pointerType !== 'touch') pause();
+    });
+    video.addEventListener('focus', () => {
+      if (video.matches(':focus-visible')) play();
+    });
+    video.addEventListener('blur', pause);
+    video.addEventListener('pointerup', event => {
+      if (event.pointerType !== 'touch') return;
+      event.preventDefault();
+      wantsPlayback ? pause() : play();
+    });
+    video.addEventListener('keydown', event => {
+      if (event.key !== ' ' && event.key !== 'Enter') return;
+      event.preventDefault();
+      wantsPlayback ? pause() : play();
+    });
+    video.addEventListener('error', () => {
+      pause();
+      preview.classList.remove('has-project-frame');
+    });
+    projectPreviewPauses.set(video, pause);
+    projectObserver?.observe(video);
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) projectPreviewPauses.forEach(pause => pause());
+  });
+
   function loadVideo(video) {
     const source = video.querySelector('source[data-src]');
     if (!source) return;
