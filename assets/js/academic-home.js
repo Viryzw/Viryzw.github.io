@@ -53,6 +53,7 @@
   document.querySelectorAll('[data-project-video]').forEach(video => {
     const preview = video.closest('.project-preview');
     let wantsPlayback = false;
+    let frameCallbackPending = false;
     function pause() {
       wantsPlayback = false;
       video.pause();
@@ -61,16 +62,32 @@
       wantsPlayback = true;
       video.play().then(() => {
         if (!wantsPlayback) video.pause();
-      }).catch(() => {});
+      }).catch(() => {
+        if (video.error) preview.classList.remove('has-project-frame');
+      });
     }
     function revealFrame() {
-      if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) preview.classList.add('has-project-frame');
+      if (preview.classList.contains('has-project-frame')) return;
+      if (video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) return;
+      if ('requestVideoFrameCallback' in video) {
+        if (frameCallbackPending) return;
+        frameCallbackPending = true;
+        video.requestVideoFrameCallback(() => {
+          frameCallbackPending = false;
+          if (!video.error && video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+            preview.classList.add('has-project-frame');
+          }
+        });
+      } else if (video.currentTime > 0) {
+        preview.classList.add('has-project-frame');
+      }
     }
     video.addEventListener('loadeddata', revealFrame);
     video.addEventListener('seeked', revealFrame);
+    video.addEventListener('timeupdate', revealFrame);
     revealFrame();
     video.addEventListener('playing', () => {
-      preview.classList.add('has-project-frame');
+      revealFrame();
       if (!wantsPlayback) video.pause();
     });
     preview.addEventListener('pointerenter', event => {

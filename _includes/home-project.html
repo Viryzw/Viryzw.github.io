@@ -13,6 +13,7 @@
     <video class="project-demo" data-project-video loop muted playsinline preload="{% if poster_file %}metadata{% else %}auto{% endif %}" tabindex="0" aria-label="{{ project.name | escape }} video preview"{% if poster_file %} poster="{{ poster_path | relative_url }}?v={{ media_version }}"{% endif %}>
       <source src="{{ video_path | relative_url }}?v={{ media_version }}" type="video/mp4">
     </video>
+    {% if poster_file %}<img class="project-poster" src="{{ poster_path | relative_url }}?v={{ media_version }}" alt="" aria-hidden="true">{% endif %}
     <span class="project-video-badge" aria-hidden="true">video</span>
     {% elsif poster_file %}
     <img src="{{ poster_path | relative_url }}?v={{ media_version }}" alt="{{ project.name | escape }} preview" loading="lazy">
