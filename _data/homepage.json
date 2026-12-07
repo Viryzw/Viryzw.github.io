@@ -55,7 +55,7 @@
         ]
       },
       {
-        "name": "robotics",
+        "name": "Robotics",
         "repos": [
           { "name": "Human-to-Robot Handovers", "date": "Jan. 2026 - Feb. 2026" }
         ]
@@ -169,7 +169,7 @@
   "experience": [
     {
       "date": "09/2026 - Present",
-      "text": "[Research interning at IPEC.](https://www.pjlab-ipec.com/)"
+      "text": "[Research internship at IPEC.](https://www.pjlab-ipec.com/)"
     },
     {
       "date": "08/2025 - 08/2026",

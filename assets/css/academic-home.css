@@ -117,6 +117,7 @@ h2[id], #top { scroll-margin-top: 72px; }
   .profile { grid-template-columns: minmax(0, 1fr) 110px; align-items: start; padding: 20px 14px 0; gap: 18px; }
   .profile-copy { display: contents; }
   .name-line { grid-column: 1; grid-row: 1; font-size: 29px; align-self: center; }
+  .name-cn { display: block; margin-left: 0; white-space: nowrap; }
   .profile-photo { grid-column: 2; grid-row: 1; padding: 0; }
   .profile-photo img { max-height: 150px; object-fit: contain; }
   .bio, .nickname, .icon-row { grid-column: 1 / -1; }
