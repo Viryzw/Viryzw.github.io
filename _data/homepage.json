@@ -6,8 +6,8 @@
     "photo_alt": "Zhengwei Yang",
     "cv": "[CV](/assets/cv.pdf)",
     "bio": [
-      "I'm currently a fourth-year undergraduate student at Northwestern Polytechnical University (NPU).",
-      "From September 2027, I will pursue my Ph.D. through a joint doctoral program between the [Shanghai AI Laboratory (PJLAB)](https://www.shlab.org.cn) and the University of Science and Technology of China (USTC), advised by Prof. [Bin Zhao](https://vone-zhao.github.io) and Prof. [Xing Xie](https://scholar.google.com/citations?user=5EQfAFIAAAAJ&hl=en).",
+      "I'm currently a fourth-year undergraduate student at [Northwestern Polytechnical University (NPU)](https://en.nwpu.edu.cn).",
+      "From September 2027, I will pursue my Ph.D. through a joint doctoral program between the [Shanghai AI Laboratory (PJLAB)](https://www.shlab.org.cn) and the [University of Science and Technology of China (USTC)](https://en.ustc.edu.cn), advised by Prof. [Bin Zhao](https://vone-zhao.github.io) and Prof. [Xing Xie](https://scholar.google.com/citations?user=5EQfAFIAAAAJ&hl=en).",
       "If you're interested in my work, feel free to contact me."
     ],
     "links": [
@@ -107,7 +107,7 @@
   "news": [
     {
       "date": "12/2026",
-      "text": "[Received the BYD Scholarship at NPU.](https://www.byd.com/us)"
+      "text": "[Awarded the BYD Scholarship at NPU.](https://www.byd.com/us)"
     },
     {
       "date": "09/2026",
@@ -139,7 +139,11 @@
     },
     {
       "date": "12/2025",
-      "text": "[Received the National Scholarship at NPU.](https://en.nwpu.edu.cn)"
+      "text": "[Awarded NPU’s Research and Innovation Scholarship, granted to only 10 undergraduates university-wide.](https://en.nwpu.edu.cn)"
+    },
+    {
+      "date": "12/2025",
+      "text": "[Awarded the National Scholarship at NPU.](https://en.nwpu.edu.cn)"
     },
     {
       "date": "10/2025",
